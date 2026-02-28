@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReelAI PS5 Emulator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #050505; color: white; font-family: sans-serif; }
+        .game-card:hover { transform: scale(1.05); transition: 0.3s; border-color: #3b82f6; }
+    </style>
+</head>
+<body>
+    <nav class="p-4 border-b border-gray-800 flex justify-between items-center">
+        <h1 class="text-2xl font-bold text-blue-500">ReelAI <span class="text-white text-sm font-light">Ultra VIP</span></h1>
+        <div class="bg-blue-600 px-3 py-1 rounded-full text-xs">Online: PS5 Server 01</div>
+    </nav>
+
+    <div class="p-6">
+        <h2 class="text-xl mb-4 font-semibold">مكتبة الألعاب المميزة</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="game-card bg-gray-900 border border-gray-800 rounded-lg overflow-hidden cursor-pointer" onclick="startGame('GTA V')">
+                <img src="https://image.api.playstation.com/vulcan/ap/rnd/202202/2816/mYn2ET7B6S9i9j7GisYvY7mS.png" class="w-full h-40 object-cover">
+                <div class="p-2 text-center font-medium">GTA V (Next-Gen)</div>
+            </div>
+            <div class="game-card bg-gray-900 border border-gray-800 rounded-lg overflow-hidden cursor-pointer" onclick="startGame('Spider-Man 2')">
+                <img src="https://image.api.playstation.com/vulcan/ap/rnd/202306/1219/2926796c342d8d3d924151760447372b64d0be133f9268f7.png" class="w-full h-40 object-cover">
+                <div class="p-2 text-center font-medium">Spider-Man 2</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-screen" class="hidden fixed inset-0 bg-black z-50 flex flex-col">
+        <div class="p-4 flex justify-between bg-gray-900">
+            <span id="game-title" class="font-bold"></span>
+            <button onclick="closeGame()" class="text-red-500 font-bold">إغلاق X</button>
+        </div>
+        <div class="flex-grow flex items-center justify-center relative">
+            <div class="absolute inset-0 bg-cover bg-center opacity-30" id="bg-stream"></div>
+            <div class="z-10 text-center">
+                <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto mb-4"></div>
+                <p>جاري الاتصال بسيرفر PS5 عبر WebRTC...</p>
+                <p class="text-xs text-gray-400">وضع Ultra VIP مفعل - تخطي الطابور بنجاح</p>
+            </div>
+            </div>
+    </div>
+
+    <script>
+        function startGame(title) {
+            document.getElementById('game-screen').classList.remove('hidden');
+            document.getElementById('game-title').innerText = "تشغيل " + title + "...";
+            // هنا يتم استدعاء محرك البث الحقيقي
+        }
+        function closeGame() {
+            document.getElementById('game-screen').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
